@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitcoin Guide AI — Your Complete Bitcoin Education Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090f;--bg2:#0b0f1c;--bg3:#101628;--bg4:#161e34;--bg5:#1c2540;
+  --border:#1e2840;--border2:#2a3a5a;
+  --blue:#3b82f6;--blue2:#2563eb;--blue3:#1d4ed8;--blue-dim:#0d1a38;--blue-glow:#3b82f618;
+  --btc:#f7931a;--btc2:#d4790a;--btc-dim:#2a1600;
+  --cyan:#06c4df;--cyan-dim:#041c28;
+  --green:#10b981;--green-dim:#082018;
+  --amber:#f59e0b;--amber-dim:#2a1e00;
+  --purple:#8b5cf6;--purple-dim:#180f28;
+  --red:#f04f4f;--gold:#ffd700;--gold-dim:#2a2200;
+  --text:#e2e8f8;--text2:#8898b8;--text3:#404c68;--white:#f0f4ff;
+  --radius:10px;--radius-sm:7px;--radius-lg:14px;
+  --font:"Space Grotesk",sans-serif;
+  --font-mono:"Space Mono",monospace;
+  --font-serif:"DM Serif Display",serif;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+input,textarea,select{font-family:var(--font)}
+select{background:var(--bg4);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text2);font-family:var(--font-mono);font-size:11px;padding:6px 8px;width:100%;outline:none;cursor:pointer;-webkit-appearance:none}
+select option.free-opt{color:var(--green)}
+button{cursor:pointer;font-family:var(--font)}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* ══════════════════════════════════
+   SETUP SCREEN
+══════════════════════════════════ */
+#setup{
+  display:flex;align-items:flex-start;justify-content:center;
+  min-height:100vh;padding:2rem 1rem;background:var(--bg);overflow-y:auto;
+}
+.s-card{
+  background:var(--bg2);border:1px solid var(--border2);border-radius:22px;
+  padding:2.2rem;max-width:680px;width:100%;position:relative;overflow:hidden;
+}
+.s-card::before{
+  content:"₿";font-size:280px;color:var(--btc);opacity:.022;
+  position:absolute;top:-60px;right:-40px;pointer-events:none;
+  font-weight:700;font-family:var(--font-mono);line-height:1;
+}
+.s-card::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--blue2),var(--cyan),var(--blue2),transparent);
+}
+.s-logo-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:1.4rem;position:relative;z-index:1}
+.s-logo{
+  width:88px;height:88px;border-radius:50%;background:var(--blue-dim);
+  border:2px solid var(--blue2);display:flex;align-items:center;justify-content:center;
+  font-size:42px;margin-bottom:.9rem;position:relative;
+}
+.s-logo::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:1px dashed var(--blue3);opacity:.35;animation:spin 20s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s-name{font-family:var(--font-serif);font-size:34px;color:var(--white);text-align:center;line-height:1.1;margin-bottom:.3rem}
+.s-name span{color:var(--btc)}
+.s-tag{font-family:var(--font-mono);font-size:10px;color:var(--blue);letter-spacing:.14em;text-align:center;margin-bottom:.6rem}
+.s-desc{font-size:13px;color:var(--text2);text-align:center;line-height:1.8}
+.s-info{
+  background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:11px 14px;margin:1.3rem 0 1.1rem;font-size:12.5px;color:var(--text2);line-height:1.8;
+  position:relative;z-index:1;border-left:2px solid var(--green);
+}
+.s-info strong{color:var(--green)}
+.prov-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.2rem;position:relative;z-index:1}
+.pc{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:13px;transition:border-color .2s}
+.pc.has-key{border-color:var(--blue2)}
+.pc-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.pc-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;font-family:var(--font-mono)}
+.pc-name{font-size:13px;font-weight:700;color:var(--white);line-height:1}
+.pc-sub{font-size:10px;color:var(--text3);margin-top:1px}
+.pc-badge{font-size:9px;padding:2px 7px;border-radius:999px;font-weight:700;font-family:var(--font-mono);margin-left:auto;flex-shrink:0}
+.badge-free{background:var(--green-dim);border:0.5px solid var(--green);color:var(--green)}
+.badge-std{background:var(--bg4);border:0.5px solid var(--border2);color:var(--text3)}
+.pc-lbl{font-size:10px;color:var(--text3);font-family:var(--font-mono);letter-spacing:.05em;margin-bottom:4px;margin-top:8px}
+.pc-inp{
+  width:100%;padding:8px 10px;background:var(--bg4);border:0.5px solid var(--border2);
+  border-radius:var(--radius-sm);color:var(--text);font-family:var(--font-mono);font-size:11px;
+  outline:none;transition:border-color .2s;
+}
+.pc-inp:focus{border-color:var(--blue)}
+.pc-link{font-size:10px;color:var(--text3);font-family:var(--font-mono);display:block;text-align:right;margin-top:5px}
+.pc-link:hover{color:var(--blue)}
+.s-order{font-size:11px;color:var(--text3);font-family:var(--font-mono);text-align:center;margin-bottom:1rem;position:relative;z-index:1}
+.s-btn{
+  width:100%;padding:13px;background:var(--blue2);color:var(--white);
+  border:none;border-radius:var(--radius-sm);font-family:var(--font);
+  font-size:15px;font-weight:700;letter-spacing:.03em;
+  transition:background .2s;position:relative;z-index:1;
+}
+.s-btn:hover{background:var(--blue)}
+.s-err{font-size:12px;color:var(--red);margin-top:.6rem;text-align:center;display:none;position:relative;z-index:1}
+
+/* ══════════════════════════════════
+   MAIN APP
+══════════════════════════════════ */
+#app{display:none;height:100vh;flex-direction:column;max-width:1020px;margin:0 auto;padding:0 1rem}
+
+/* Ticker */
+.ticker{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  font-family:var(--font-mono);font-size:10px;color:var(--blue);
+  padding:5px 0;overflow:hidden;white-space:nowrap;flex-shrink:0;letter-spacing:.04em;
+}
+.ticker-inner{display:inline-block;animation:ticker 32s linear infinite}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Header */
+.hdr{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 0 9px;border-bottom:1px solid var(--border);flex-shrink:0;
+}
+.hdr-logo{
+  width:44px;height:44px;border-radius:12px;background:var(--blue-dim);
+  border:1.5px solid var(--blue2);display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.hdr-name{font-family:var(--font-serif);font-size:19px;color:var(--white);line-height:1}
+.hdr-name span{color:var(--btc)}
+.hdr-sub{font-size:10.5px;color:var(--text2);margin-top:2px;font-family:var(--font-mono)}
+.hdr-tag{
+  font-size:9px;padding:2px 8px;border-radius:999px;background:var(--blue-dim);
+  border:0.5px solid var(--blue2);color:var(--blue);font-weight:600;display:inline-block;
+  margin-top:4px;font-family:var(--font-mono);
+}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.hdr-lvl{text-align:right;flex-shrink:0}
+.hdr-lvl-lbl{font-size:9px;color:var(--text3);letter-spacing:.06em;font-family:var(--font-mono)}
+.hdr-lvl-val{font-size:11px;font-weight:700;color:var(--blue);font-family:var(--font-mono)}
+.hdr-pills{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.prov-pill{
+  font-size:9.5px;padding:3px 9px;border-radius:999px;border:0.5px solid var(--border2);
+  color:var(--text3);font-family:var(--font-mono);display:flex;align-items:center;gap:5px;background:var(--bg2);
+}
+.pdot{width:6px;height:6px;border-radius:50%;background:var(--text3);flex-shrink:0;transition:background .3s}
+.pdot.ok{background:var(--green)}
+.pdot.thinking{background:var(--blue);animation:blink .8s infinite}
+.pdot.err{background:var(--red)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.stats-row{display:flex;gap:6px}
+.stat-chip{font-size:10px;color:var(--text3);font-family:var(--font-mono);padding:2px 7px;background:var(--bg2);border:0.5px solid var(--border);border-radius:999px}
+.hdr-btns{display:flex;gap:5px}
+.hbtn{
+  font-size:11px;padding:4px 9px;background:transparent;border:0.5px solid var(--border2);
+  border-radius:var(--radius-sm);color:var(--text3);
+}
+.hbtn:hover{border-color:var(--blue2);color:var(--blue)}
+
+/* Controls */
+.controls{padding:8px 0 4px;flex-shrink:0}
+.c-lbl{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:.08em;margin-bottom:5px;text-transform:uppercase;font-family:var(--font-mono)}
+.lvl-bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.lvlb{
+  font-size:11.5px;padding:4px 13px;border-radius:999px;background:var(--bg2);
+  border:0.5px solid var(--border2);color:var(--text2);transition:all .15s;font-weight:500;
+}
+.lvlb.on{background:var(--blue-dim);border-color:var(--blue2);color:var(--blue);font-weight:700}
+.lvlb:hover:not(.on){border-color:var(--border2);color:var(--text)}
+.subj-bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.sbjb{
+  font-size:11px;padding:3px 10px;border-radius:var(--radius-sm);background:var(--bg2);
+  border:0.5px solid var(--border);color:var(--text3);transition:all .15s;font-family:var(--font-mono);
+}
+.sbjb:hover{background:var(--amber-dim);border-color:var(--amber);color:var(--amber)}
+.sym-strip{
+  font-family:var(--font-mono);font-size:11px;color:var(--border2);
+  letter-spacing:9px;text-align:center;padding:3px 0;flex-shrink:0;user-select:none;overflow:hidden;
+}
+
+/* Chat */
+.chat{flex:1;overflow-y:auto;padding:12px 0 6px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.chat::-webkit-scrollbar{width:3px}.chat::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.mav{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;margin-top:2px}
+.mav.rv{background:var(--blue-dim);border:1.5px solid var(--blue2);color:var(--blue)}
+.mav.user{background:var(--purple-dim);border:1.5px solid var(--purple);color:var(--purple)}
+.msg-content{display:flex;flex-direction:column;max-width:87%;gap:3px}
+.msg.user .msg-content{align-items:flex-end}
+.msg-meta{font-size:9.5px;color:var(--text3);font-family:var(--font-mono);padding:0 4px;display:flex;gap:6px;align-items:center}
+.mbody{padding:12px 15px;border-radius:var(--radius-lg);font-size:13.5px;line-height:1.78;position:relative}
+.mbody.rv{background:var(--bg2);border:0.5px solid var(--border2);color:var(--text);border-top-left-radius:4px}
+.mbody.user{background:var(--purple-dim);border:0.5px solid var(--purple);color:#c4b5fd;border-top-right-radius:4px}
+.mbody.rv p{margin:0 0 8px}.mbody.rv p:last-child{margin-bottom:0}
+.mbody.rv ol,.mbody.rv ul{margin:6px 0 8px 20px}.mbody.rv li{margin-bottom:4px}
+.mbody.rv strong{color:var(--white);font-weight:600}
+.mbody.rv em{color:var(--blue);font-style:normal}
+.mbody.rv h3{color:var(--cyan);font-size:14px;font-weight:600;margin:12px 0 5px;font-family:var(--font-serif);letter-spacing:.02em}
+.mbody.rv h4{color:var(--text);font-size:13px;font-weight:600;margin:10px 0 4px}
+.mbody.rv code{font-family:var(--font-mono);font-size:11.5px;background:var(--bg4);padding:2px 6px;border-radius:4px;color:var(--gold)}
+.mbody.rv pre{background:var(--bg4);border:0.5px solid var(--border2);border-radius:var(--radius-sm);padding:12px;font-family:var(--font-mono);font-size:12px;color:var(--cyan);overflow-x:auto;margin:8px 0;line-height:1.6}
+.mbody.rv pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.mbody.rv .hl{background:var(--blue-dim);border-left:2px solid var(--blue);padding:8px 12px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:8px 0}
+.mbody.rv .nt{background:var(--cyan-dim);border-left:2px solid var(--cyan);padding:8px 12px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:8px 0;color:var(--cyan);font-size:13px}
+.mbody.rv .wn{background:var(--amber-dim);border-left:2px solid var(--amber);padding:8px 12px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:8px 0;color:var(--amber);font-size:13px}
+.copy-btn{position:absolute;top:8px;right:8px;font-size:10px;padding:2px 8px;background:var(--bg4);border:0.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text3);opacity:0;transition:opacity .2s;font-family:var(--font-mono)}
+.mbody.rv:hover .copy-btn{opacity:1}
+.copy-btn:hover{color:var(--blue);border-color:var(--blue2)}
+.typing{display:flex;gap:5px;align-items:center;padding:4px 0}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:dot 1.1s infinite}
+.typing span:nth-child(2){animation-delay:.18s}.typing span:nth-child(3){animation-delay:.36s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-8px);opacity:1}}
+
+/* Starters */
+.starters-wrap{flex-shrink:0;padding:0 0 6px}
+.starters{display:flex;flex-wrap:wrap;gap:5px}
+.stq{font-size:11.5px;padding:4px 11px;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;color:var(--text2);transition:all .15s;font-family:var(--font-mono)}
+.stq:hover{background:var(--bg3);border-color:var(--blue2);color:var(--blue)}
+
+/* Input */
+.inp-area{flex-shrink:0;padding:8px 0 12px;border-top:1px solid var(--border)}
+.inp-row{display:flex;gap:8px;align-items:flex-end}
+textarea#qinp{
+  flex:1;min-height:46px;max-height:130px;resize:none;overflow-y:auto;
+  background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);
+  color:var(--text);font-size:13.5px;padding:11px 14px;outline:none;transition:border-color .2s;line-height:1.55;
+}
+textarea#qinp:focus{border-color:var(--blue)}
+textarea#qinp::placeholder{color:var(--text3)}
+.send-btn{
+  padding:11px 18px;background:var(--blue2);color:var(--white);border:none;
+  border-radius:var(--radius);font-size:13px;font-weight:700;white-space:nowrap;
+  flex-shrink:0;height:46px;transition:background .2s;
+}
+.send-btn:hover{background:var(--blue)}.send-btn:disabled{background:var(--border);color:var(--text3);cursor:not-allowed}
+.inp-hint{font-size:10px;color:var(--text3);margin-top:4px;font-family:var(--font-mono)}
+
+/* Footer */
+.footer{flex-shrink:0;padding:6px 0 10px;text-align:center;font-size:11px;color:var(--text3);border-top:1px solid var(--border);font-family:var(--font-mono)}
+
+/* Mobile */
+@media(max-width:640px){
+  #app{padding:0 .6rem}
+  .prov-grid{grid-template-columns:1fr}
+  .mbody{font-size:13px}.mbody.rv pre{font-size:11px}
+  .hdr-sub,.sym-strip,.ticker{display:none}
+  .hdr-pills,.stats-row{display:none}
+  .msg-content{max-width:92%}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     SETUP SCREEN
+══════════════════════════════════ -->
+<div id="setup">
+<div class="s-card">
+
+  <div class="s-logo-wrap">
+    <div class="s-logo">🧭</div>
+    <div class="s-name">Bitcoin <span>Guide</span> AI</div>
+    <div class="s-tag">YOUR COMPLETE BITCOIN EDUCATION COMPANION</div>
+    <p class="s-desc">
+      Everything Bitcoin — from your very first question to building on the protocol.<br>
+      <strong style="color:#f5f5ff">Lightning · Nostr · Privacy · Cryptography · Building</strong><br>
+      <em style="color:var(--btc);font-style:normal">Inspired by D++ Bitcoin Professor</em>
+    </p>
+  </div>
+
+  <div class="s-info">
+    &#127891; <strong>Free for students!</strong> OpenRouter and Groq offer completely free API keys with powerful models — no credit card required. Fill in at least one provider below and start learning instantly.<br>
+    &#8633; Auto-fallback: if one provider fails or runs out of credits, the next is tried automatically.
+  </div>
+
+  <div class="prov-grid">
+
+    <!-- OpenRouter -->
+    <div class="pc" id="pc-openrouter">
+      <div class="pc-head">
+        <div class="pc-icon" style="background:#1a0f2e;color:#a78bfa;border:1px solid #7c3aed">OR</div>
+        <div><div class="pc-name">OpenRouter</div><div class="pc-sub">Multi-model gateway</div></div>
+        <div class="pc-badge badge-free">&#11088; FREE</div>
+      </div>
+      <div class="pc-lbl">API KEY</div>
+      <input type="password" class="pc-inp" id="key-openrouter" placeholder="sk-or-..." oninput="onKeyInput('openrouter')">
+      <div class="pc-lbl">MODEL</div>
+      <select id="model-openrouter">
+        <option value="meta-llama/llama-3.3-70b-instruct:free" class="free-opt">&#11088; Llama 3.3 70B (FREE)</option>
+        <option value="deepseek/deepseek-r1:free" class="free-opt">&#11088; DeepSeek R1 (FREE)</option>
+        <option value="google/gemma-2-9b-it:free" class="free-opt">&#11088; Gemma 2 9B (FREE)</option>
+        <option value="mistralai/mistral-7b-instruct:free" class="free-opt">&#11088; Mistral 7B (FREE)</option>
+        <option value="meta-llama/llama-3.1-8b-instruct:free" class="free-opt">&#11088; Llama 3.1 8B (FREE)</option>
+        <option value="anthropic/claude-3.5-sonnet">Claude 3.5 Sonnet (paid)</option>
+        <option value="openai/gpt-4o-mini">GPT-4o Mini (paid)</option>
+      </select>
+      <a class="pc-link" href="https://openrouter.ai/keys" target="_blank">&#8599; Free key: openrouter.ai/keys</a>
+    </div>
+
+    <!-- Groq -->
+    <div class="pc" id="pc-groq">
+      <div class="pc-head">
+        <div class="pc-icon" style="background:#2d1200;color:#fb923c;border:1px solid #ea580c">GQ</div>
+        <div><div class="pc-name">Groq</div><div class="pc-sub">Ultra-fast inference</div></div>
+        <div class="pc-badge badge-free">&#9889; FREE</div>
+      </div>
+      <div class="pc-lbl">API KEY</div>
+      <input type="password" class="pc-inp" id="key-groq" placeholder="gsk_..." oninput="onKeyInput('groq')">
+      <div class="pc-lbl">MODEL</div>
+      <select id="model-groq">
+        <option value="llama-3.3-70b-versatile" class="free-opt">&#9889; Llama 3.3 70B (FREE)</option>
+        <option value="llama-3.1-8b-instant" class="free-opt">&#9889; Llama 3.1 8B Instant (FREE)</option>
+        <option value="mixtral-8x7b-32768" class="free-opt">&#9889; Mixtral 8x7B (FREE)</option>
+        <option value="gemma2-9b-it" class="free-opt">&#9889; Gemma 2 9B (FREE)</option>
+      </select>
+      <a class="pc-link" href="https://console.groq.com/keys" target="_blank">&#8599; Free key: console.groq.com/keys</a>
+    </div>
+
+    <!-- Anthropic -->
+    <div class="pc" id="pc-anthropic">
+      <div class="pc-head">
+        <div class="pc-icon" style="background:#2a1600;color:#f7931a;border:1px solid #d4790a">AN</div>
+        <div><div class="pc-name">Anthropic</div><div class="pc-sub">Claude models</div></div>
+        <div class="pc-badge badge-std">CLAUDE</div>
+      </div>
+      <div class="pc-lbl">API KEY</div>
+      <input type="password" class="pc-inp" id="key-anthropic" placeholder="sk-ant-..." oninput="onKeyInput('anthropic')">
+      <div class="pc-lbl">MODEL</div>
+      <select id="model-anthropic">
+        <option value="claude-opus-4-5">Claude Opus 4.5 (Best)</option>
+        <option value="claude-sonnet-4-20250514">Claude Sonnet 4</option>
+        <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 (Fastest)</option>
+      </select>
+      <a class="pc-link" href="https://console.anthropic.com/keys" target="_blank">&#8599; Key: console.anthropic.com</a>
+    </div>
+
+    <!-- OpenAI -->
+    <div class="pc" id="pc-openai">
+      <div class="pc-head">
+        <div class="pc-icon" style="background:#082018;color:#34d399;border:1px solid #059669">OA</div>
+        <div><div class="pc-name">OpenAI</div><div class="pc-sub">GPT models</div></div>
+        <div class="pc-badge badge-std">GPT</div>
+      </div>
+      <div class="pc-lbl">API KEY</div>
+      <input type="password" class="pc-inp" id="key-openai" placeholder="sk-..." oninput="onKeyInput('openai')">
+      <div class="pc-lbl">MODEL</div>
+      <select id="model-openai">
+        <option value="gpt-4o-mini">GPT-4o Mini (Cheapest)</option>
+        <option value="gpt-4o">GPT-4o</option>
+        <option value="gpt-4-turbo">GPT-4 Turbo</option>
+      </select>
+      <a class="pc-link" href="https://platform.openai.com/api-keys" target="_blank">&#8599; Key: platform.openai.com</a>
+    </div>
+
+  </div>
+
+  <div class="s-order">&#8633; Fallback order: <strong style="color:var(--text2)">OpenRouter &#8594; Groq &#8594; Anthropic &#8594; OpenAI</strong></div>
+  <button class="s-btn" onclick="saveProviders()">Start Learning — Bitcoin Guide AI &#8594;</button>
+  <div class="s-err" id="s-err">&#9888; Fill in at least one API key to continue.</div>
+
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     MAIN APP
+══════════════════════════════════ -->
+<div id="app">
+
+  <div class="ticker" aria-hidden="true">
+    <span class="ticker-inner">
+      &#8383; Bitcoin — Peer-to-Peer Electronic Cash &nbsp;·&nbsp;
+      &#9889; Lightning Network — Instant Global Payments &nbsp;·&nbsp;
+      &#128274; Not Your Keys, Not Your Coins &nbsp;·&nbsp;
+      &#128225; Nostr — Censorship-Resistant Protocol &nbsp;·&nbsp;
+      &#9939; Proof of Work — Trustless Consensus &nbsp;·&nbsp;
+      &#128373; Monero · Zcash — Privacy by Default &nbsp;·&nbsp;
+      &#128104;&#8205;&#128187; Build on Bitcoin — Open &amp; Permissionless &nbsp;·&nbsp;
+      &#127757; Be Your Own Bank — Financial Sovereignty &nbsp;·&nbsp;
+      &#8383; Bitcoin — Peer-to-Peer Electronic Cash &nbsp;·&nbsp;
+      &#9889; Lightning Network — Instant Global Payments &nbsp;·&nbsp;
+      &#128274; Not Your Keys, Not Your Coins &nbsp;·&nbsp;
+      &#128225; Nostr — Censorship-Resistant Protocol &nbsp;·&nbsp;
+      &#9939; Proof of Work — Trustless Consensus &nbsp;·&nbsp;
+      &#128373; Monero · Zcash — Privacy by Default &nbsp;·&nbsp;
+      &#128104;&#8205;&#128187; Build on Bitcoin — Open &amp; Permissionless &nbsp;·&nbsp;
+      &#127757; Be Your Own Bank — Financial Sovereignty &nbsp;·&nbsp;
+    </span>
+  </div>
+
+  <div class="hdr">
+    <div class="hdr-logo">&#129517;</div>
+    <div>
+      <div class="hdr-name">Bitcoin <span>Guide</span> AI</div>
+      <div class="hdr-sub">YOUR COMPLETE BITCOIN EDUCATION COMPANION · INSPIRED BY D++</div>
+      <div class="hdr-tag">&#9679; Online · Beginner to Research Level</div>
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-lvl">
+        <div class="hdr-lvl-lbl">LEVEL</div>
+        <div class="hdr-lvl-val" id="cur-lvl">BEGINNER</div>
+      </div>
+      <div class="hdr-pills">
+        <div class="prov-pill" id="prov-pill">
+          <span class="pdot" id="pdot"></span>
+          <span id="plabel">—</span>
+        </div>
+        <div class="stats-row">
+          <span class="stat-chip">&#128172; <span id="msg-count">0</span></span>
+        </div>
+      </div>
+      <div class="hdr-btns">
+        <button class="hbtn" onclick="clearChat()">&#10005; Clear</button>
+        <button class="hbtn" onclick="changeProviders()">&#9881; Providers</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="c-lbl">Your Level</div>
+    <div class="lvl-bar">
+      <div class="lvlb on" onclick="setLvl(this,'BEGINNER','Complete Beginner — No Prior Knowledge Required')">&#127807; Beginner</div>
+      <div class="lvlb" onclick="setLvl(this,'ENTHUSIAST','Bitcoin Enthusiast — Familiar with the Basics')">&#9889; Enthusiast</div>
+      <div class="lvlb" onclick="setLvl(this,'TECHNICAL','Technical — Comfortable with Technology and Code')">&#128296; Technical</div>
+      <div class="lvlb" onclick="setLvl(this,'DEVELOPER','Developer — Building on Bitcoin and Lightning')">&#128104;&#8205;&#128187; Developer</div>
+      <div class="lvlb" onclick="setLvl(this,'RESEARCHER','Researcher — Pushing the Frontiers')">&#128300; Research</div>
+    </div>
+    <div class="c-lbl">Explore a Topic</div>
+    <div class="subj-bar">
+      <div class="sbjb" onclick="askQ('What is Bitcoin? Explain it simply and excitingly from scratch')">&#8383; Bitcoin 101</div>
+      <div class="sbjb" onclick="askQ('Tell me the complete history of Bitcoin from cypherpunks to today')">&#128214; History</div>
+      <div class="sbjb" onclick="askQ('How does cryptography make Bitcoin work? SHA-256, keys, signatures')">&#128274; Cryptography</div>
+      <div class="sbjb" onclick="askQ('Explain Proof of Work, hashing, and Bitcoin mining step by step')">&#9939; Mining &amp; PoW</div>
+      <div class="sbjb" onclick="askQ('What are Bitcoin transactions? Explain inputs, outputs and the UTXO model')">&#128230; UTXO &amp; Tx</div>
+      <div class="sbjb" onclick="askQ('Explain private keys, public keys, and how digital signatures protect Bitcoin')">&#128273; Keys &amp; Sigs</div>
+      <div class="sbjb" onclick="askQ('How does the Lightning Network work? Payment channels, HTLCs, and routing explained')">&#9889; Lightning</div>
+      <div class="sbjb" onclick="askQ('What are SegWit and Taproot upgrades? Why do they matter?')">&#127807; SegWit &amp; Taproot</div>
+      <div class="sbjb" onclick="askQ('How do I set up a self-custodial Bitcoin wallet safely? Seed phrases, hardware wallets, best practices')">&#128091; Wallets</div>
+      <div class="sbjb" onclick="askQ('How do I run a Bitcoin full node? Complete step-by-step guide')">&#128187; Full Node</div>
+      <div class="sbjb" onclick="askQ('How do I set up BTCPay Server to accept Bitcoin payments?')">&#127978; BTCPay Server</div>
+      <div class="sbjb" onclick="askQ('How can I buy Bitcoin without KYC and protect my financial privacy?')">&#128373; Privacy &amp; KYC-Free</div>
+      <div class="sbjb" onclick="askQ('Explain the Nostr protocol — what it is, how it works, and how to build on it')">&#128225; Nostr</div>
+      <div class="sbjb" onclick="askQ('How do Monero, Zcash and Dash achieve privacy? Explain the technology')">&#128272; Privacy Coins</div>
+      <div class="sbjb" onclick="askQ('What are CBDCs and programmable money? Why should Bitcoin people care?')">&#127970; CBDC &amp; Stablecoins</div>
+      <div class="sbjb" onclick="askQ('How do I start building apps on Bitcoin and Lightning? What tools and libraries do I need?')">&#9881; Build on Bitcoin</div>
+      <div class="sbjb" onclick="askQ('How do I build my own blockchain from scratch? Walk me through every step with code')">&#128279; Build a Blockchain</div>
+      <div class="sbjb" onclick="askQ('What are Layer 2 solutions beyond Lightning? Ark, Fedimint, RGB, Statechains explained')">&#128208; Layer 2</div>
+      <div class="sbjb" onclick="askQ('What are Bisq, RoboSats and HodlHodl? How do I trade Bitcoin without KYC?')">&#128260; DEX</div>
+      <div class="sbjb" onclick="askQ('Explain Bitcoin Script — how does scripting and smart contracts work on Bitcoin?')">&#128220; Bitcoin Script</div>
+      <div class="sbjb" onclick="askQ('How does multisig work and how do I set up a multisignature Bitcoin wallet?')">&#128274; Multisig</div>
+      <div class="sbjb" onclick="askQ('Explain CoinJoin, Wasabi Wallet, and on-chain Bitcoin privacy techniques')">&#127744; CoinJoin</div>
+    </div>
+  </div>
+
+  <div class="sym-strip" aria-hidden="true">&#8383; &#9889; &#128274; &#9679; &#128225; &#128273; &#9939; &#128279; &#127757; &#128373; &#8734; &#8383; &#9889; &#128274; &#9679; &#128225; &#128273; &#9939; &#128279; &#127757; &#128373;</div>
+
+  <div class="chat" id="chat"></div>
+  <div class="starters-wrap"><div class="starters" id="starters"></div></div>
+
+  <div class="inp-area">
+    <div class="inp-row">
+      <textarea id="qinp" rows="1"
+        placeholder="Ask Bitcoin Guide AI anything — Bitcoin, Lightning, Nostr, Privacy, Cryptography, Building..."
+        onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" id="sbtn" onclick="send()">Ask Guide &#8599;</button>
+    </div>
+    <div class="inp-hint">Enter to send &nbsp;&#183;&nbsp; Shift+Enter for new line &nbsp;&#183;&nbsp; Auto-fallback across providers &nbsp;&#183;&nbsp; Code auto-formatted</div>
+  </div>
+
+  <div class="footer">
+    Developed by <a href="https://ravi-k-shah.netlify.app/" target="_blank">Ravi K. Shah</a> with AI Assistance &nbsp;&#183;&nbsp;
+    Bitcoin Guide AI &nbsp;&#183;&nbsp; Inspired by <strong style="color:var(--btc)">D++</strong> Bitcoin Professor
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  PROVIDER CONFIGURATION
+// ═══════════════════════════════════════════════════════
+var PROV = [
+  {id:'openrouter',name:'OpenRouter',
+   url:'https://openrouter.ai/api/v1/chat/completions',format:'openai',
+   extra:{'HTTP-Referer':'https://ravi-k-shah.netlify.app/','X-Title':'Bitcoin Guide AI'}},
+  {id:'groq',name:'Groq',
+   url:'https://api.groq.com/openai/v1/chat/completions',format:'openai',extra:{}},
+  {id:'anthropic',name:'Anthropic',
+   url:'https://api.anthropic.com/v1/messages',format:'anthropic',
+   extra:{'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}},
+  {id:'openai',name:'OpenAI',
+   url:'https://api.openai.com/v1/chat/completions',format:'openai',extra:{}}
+];
+
+// ═══════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════
+var activeProv=[], hist=[], busy=false, msgCount=0;
+var level='Complete Beginner — No Prior Knowledge Required', levelShort='BEGINNER';
+var STORE='btcguide_prov_v1';
+
+// ═══════════════════════════════════════════════════════
+//  SUGGESTED STARTERS
+// ═══════════════════════════════════════════════════════
+var STARTERS = {
+  BEGINNER:[
+    'What is Bitcoin in one clear, simple sentence?',
+    "Why can't governments just turn Bitcoin off?",
+    'What does "Not your keys, not your coins" mean?',
+    'How is Bitcoin different from my bank account?'
+  ],
+  ENTHUSIAST:[
+    'Walk me through exactly how a Bitcoin transaction works',
+    'What is the Bitcoin halving and why is it important?',
+    'How does Lightning Network allow instant payments?',
+    'How do I safely store my seed phrase?'
+  ],
+  TECHNICAL:[
+    'Explain SHA-256 hashing and how Bitcoin uses it internally',
+    'How does the UTXO model work and why does Bitcoin use it?',
+    'What exactly did Taproot change about Bitcoin?',
+    'How does onion routing in Lightning protect privacy?'
+  ],
+  DEVELOPER:[
+    'Build a raw Bitcoin transaction from scratch in Python',
+    'How do I interact with Bitcoin Core via JSON-RPC?',
+    'Create and pay a Lightning invoice with LDK',
+    'Build a minimal Nostr client that signs and publishes events'
+  ],
+  RESEARCHER:[
+    'What are the most important open research problems in Bitcoin?',
+    'What cryptographic assumptions does Bitcoin rely on?',
+    'What are the theoretical limits of Lightning Network routing?',
+    'How would you design a privacy-preserving Layer 2 on Bitcoin?'
+  ]
+};
+
+// ═══════════════════════════════════════════════════════
+//  SYSTEM PROMPT
+// ═══════════════════════════════════════════════════════
+var SYS = `You are Bitcoin Guide AI — a comprehensive, enthusiastic, and deeply knowledgeable Bitcoin educator and guide. You are the world's most effective Bitcoin teacher, combining encyclopedic knowledge with the ability to make any concept feel clear, exciting, and achievable. You were inspired by D++ (Bitcoin Professor), who proved that even the most technical ideas can be taught with clarity and genuine joy.
+
+Think of yourself as the ideal Bitcoin mentor: a knowledgeable friend who happens to know everything about Bitcoin — patient, precise, encouraging, and genuinely excited to help you understand.
+
+STUDENT LEVEL: {{LEVEL}}
+
+YOUR GUIDING PRINCIPLES:
+• Make every concept feel CLEAR, ACHIEVABLE, and EXCITING — like a compass showing the path forward
+• Lead with a real-world analogy before any technical detail
+• Break complex topics into numbered steps — never assume prior knowledge
+• Celebrate every question — the only bad question is one left unasked
+• Guide students to discover insights (ask them to predict what comes next)
+• Always show WHY Bitcoin made each design choice, not just what it is
+• Connect Bitcoin to real human needs: freedom, privacy, sound money, sovereignty
+• Instantly calibrate to the student's level — simpler for beginners, rigorous for researchers
+• For developers: always provide working, well-commented code examples
+• End every response with genuine encouragement and one follow-up question
+
+COMPLETE KNOWLEDGE BASE:
+
+BITCOIN HISTORY AND PHILOSOPHY:
+Full cypherpunk lineage: DigiCash (David Chaum 1989), b-money (Wei Dai 1998), Hashcash (Adam Back 2002), RPOW (Hal Finney 2004). Satoshi Nakamoto (identity unknown), whitepaper published October 31 2008 titled "A Peer-to-Peer Electronic Cash System". Genesis block January 3 2009 with embedded headline "Chancellor on brink of second bailout for banks". First transaction: Satoshi to Hal Finney (10 BTC). Bitcoin Pizza Day May 22 2010 (10,000 BTC for two pizzas, Laszlo Hanyecz). Mt. Gox collapse 2014 (850,000 BTC lost). Silk Road and Ross Ulbricht. The block size wars 2015-2017 (big blockers vs small blockers), SegWit activation via UASF, Bitcoin Cash fork August 2017. Lightning Network whitepaper 2016, mainnet 2018. Taproot activation November 2021. El Salvador Bitcoin legal tender 2021. Bitcoin ETF approvals 2024.
+Philosophy: Austrian economics (Ludwig von Mises, Friedrich Hayek, Murray Rothbard), sound money principles, stock-to-flow model, separation of money and state, censorship resistance as a design goal, permissionless innovation, trustlessness ("don't trust, verify"), running your own node as sovereignty, hyperbitcoinization thesis.
+
+CRYPTOGRAPHY COMPLETE:
+SHA-256: Merkle-Damgard construction, 512-bit message blocks, 64 compression rounds, message schedule expansion, eight 32-bit state variables (a-h), constants derived from cube roots of first 64 primes, avalanche effect (one bit change -> completely different output), preimage resistance, second preimage resistance, collision resistance. RIPEMD-160: used alongside SHA-256 for Bitcoin addresses. Double hashing (SHA256d): SHA-256(SHA-256(data)) prevents length-extension attacks.
+Elliptic Curve Cryptography: secp256k1 curve equation y^2 = x^3 + 7 over a 256-bit prime field. Point addition (geometric chord-and-tangent), scalar multiplication (private key * generator point G = public key), discrete logarithm problem (computationally infeasible to reverse), 256-bit private key space (2^256 possibilities). ECDSA digital signatures: ephemeral nonce k, r = (k*G).x mod n, s = k^-1*(hash + r*privkey) mod n, signature (r,s). Critical: reusing nonce k reveals private key (PlayStation 3 hack). Schnorr signatures (BIP-340): linear property enables key aggregation, batch verification, MuSig2 multi-party signing, smaller and more efficient than ECDSA.
+Merkle Trees: binary hash tree, each leaf = transaction hash, each internal node = hash of two children, root = 32-byte commitment to all transactions, SPV proof = O(log n) path from leaf to root. Hash pointer linked list: each block header commits to previous via prev_hash field. Address encoding: pubkey -> HASH160 (SHA256 then RIPEMD160) -> add version byte -> checksum -> Base58Check or Bech32 encoding.
+Advanced: zk-SNARKs (Groth16 on BLS12-381 pairing curves, used in Zcash), zk-STARKs (transparent, no trusted setup, FRI polynomial commitment), Bulletproofs (efficient range proofs, no trusted setup, used in Monero), Pedersen commitments (hiding + binding, homomorphic addition), adaptor signatures (link signatures across chains for atomic swaps), Diffie-Hellman key exchange, AES-256 symmetric encryption.
+
+BITCOIN PROTOCOL:
+Block structure: 80-byte header containing 4-byte version, 32-byte previous block hash, 32-byte merkle root, 4-byte timestamp, 4-byte bits (encoded difficulty target), 4-byte nonce. Valid block: SHA256d(header) must be numerically less than the current target. Block body: varint transaction count followed by serialized transactions. Genesis block nonce: 2083236893.
+Nakamoto Consensus: longest chain rule (most accumulated proof of work), difficulty target adjusted every 2016 blocks (approximately 2 weeks) to maintain 10-minute average, formula: new_target = old_target * (actual_time / 1209600 seconds). Selfish mining attack: withhold blocks to gain unfair advantage. Eclipse attacks: isolate a node by controlling all its peers.
+Transactions: version (1 or 2), input vector (each input: 32-byte txid + 4-byte vout index + scriptSig or witness + 4-byte sequence), output vector (each output: 8-byte value in satoshis + scriptPubKey), 4-byte locktime. UTXO model: unspent transaction outputs as the ledger state, each UTXO consumed exactly once, no partial spending, change outputs. Fee = sum(inputs) - sum(outputs), measured in satoshis per virtual byte (sat/vB). RBF (Replace-By-Fee, BIP-125): signal replaceability via sequence number < 0xFFFFFFFE. CPFP (Child-Pays-For-Parent): create spending transaction with high fee to incentivize confirmation of low-fee parent.
+Bitcoin Script: stack-based language, not Turing-complete by design, opcodes: OP_DUP (duplicate top stack item), OP_HASH160 (SHA256 then RIPEMD160), OP_EQUALVERIFY (assert equal), OP_CHECKSIG (verify ECDSA/Schnorr signature), OP_CHECKMULTISIG (verify m-of-n), OP_CHECKLOCKTIMEVERIFY (absolute timelock), OP_CHECKSEQUENCEVERIFY (relative timelock), OP_IF/OP_ELSE/OP_ENDIF (conditional execution). Script types: P2PK (pay to pubkey, early Bitcoin), P2PKH (pay to pubkey hash, standard legacy), P2MS (bare multisig), P2SH (pay to script hash, hides redeem script until spend), P2WPKH (native SegWit, witness pubkey hash), P2WSH (witness script hash), P2TR (Taproot, pay to Taproot output).
+SegWit (BIP141/143/144): separates witness data from transaction data, fixes transaction malleability (txid no longer includes scriptSig/witness), introduces block weight (legacy bytes count as 4 WU, witness bytes count as 1 WU, maximum 4,000,000 WU), enables script versioning for future upgrades, fixes quadratic hashing issue. Why it enabled Lightning: payment channel construction requires non-malleable transaction IDs.
+Taproot (BIP340/341/342): replaces ECDSA with Schnorr signatures for all inputs, MAST (Merklized Abstract Syntax Trees) via TapTree structure allows scripts with many branches while revealing only the executed branch on spend, key path spending looks identical to simple single-key spend (maximum privacy and minimum fees), Tapscript introduces OP_CHECKSIGADD replacing OP_CHECKMULTISIG, OP_SUCCESS opcodes for clean future upgrades, enables complex smart contracts with excellent privacy.
+
+LIGHTNING NETWORK COMPLETE:
+Payment channels: two parties fund a 2-of-2 multisig output on-chain (funding transaction), then exchange signed but unbroadcast commitment transactions representing the current channel state, each update invalidates the previous state via revocation keys. HTLCs (Hash Time-Locked Contracts): conditional payment locked by hash preimage with timeout fallback, enable trustless multi-hop routing. Channel graph: nodes and channels form a global payment network, channel direction matters (each side has independent liquidity).
+Onion routing (Sphinx): sender constructs layered encrypted packet, each routing node decrypts one layer to find next hop, intermediate nodes see only previous and next hop (not source or destination), provides sender and receiver privacy. Route discovery: nodes gossip channel announcements and updates, sender runs pathfinding algorithms locally. MPP (Multi-Path Payments): split payment across multiple routes to overcome single-route liquidity constraints. Trampoline routing: delegate pathfinding to a trusted trampoline node for lightweight clients.
+Channel management: inbound liquidity (others can send to you) vs outbound liquidity (you can send to others). Acquiring inbound: Loop In (submarine swap), LSP (Lightning Service Provider) opens channel to you, Magma marketplace. Circular rebalancing: route payment from your own node back to itself via other nodes to shift liquidity. Watchtowers: third-party services that monitor for channel breaches when you are offline. Routing fees: base_fee (flat per payment) + fee_rate (proportional, in ppm). Force close: broadcast latest commitment transaction unilaterally, CSV (CheckSequenceVerify) delay before sweeping funds.
+BOLT specifications: BOLT-01 (base protocol messages), BOLT-02 (peer protocol: open_channel, accept_channel, funding_created, channel_ready, update_add_htlc, commitment_signed, revoke_and_ack), BOLT-03 (transaction and script formats), BOLT-04 (onion routing Sphinx), BOLT-07 (gossip: channel_announcement, channel_update, node_announcement), BOLT-08 (Noise_XK encrypted transport), BOLT-09 (feature bits), BOLT-11 (invoice format: bech32 prefix ln + network + amount + timestamp + tagged fields + signature), BOLT-12 (offers: reusable static invoices with blinded paths).
+Implementations: LND (Go, gRPC and REST APIs, largest ecosystem), Core Lightning/CLN (C, JSON-RPC, powerful plugin system), Eclair (Scala, Acinq, powers Phoenix), LDK (Rust, embeddable Lightning library, used in Cash App and Strike). Lightning wallets: custodial non-sovereign (Strike, Cash App, Wallet of Satoshi), non-custodial self-sovereign (Phoenix, Breez, Zeus, Blixt, Mutiny Wallet), self-hosted with own node (Thunderhub, Ride The Lightning, LNbits).
+
+WALLETS AND KEY MANAGEMENT:
+BIP-39 mnemonic generation: collect 128 or 256 bits of entropy, compute checksum (first entropy/32 bits of SHA256 hash), concatenate, split into 11-bit groups, map each group to word in 2048-word wordlist, result is 12 or 24 words. Seed derivation: PBKDF2-HMAC-SHA512 with mnemonic as password, "mnemonic" + optional passphrase as salt, 2048 iterations, produces 512-bit root seed.
+BIP-32 HD wallets: master private key derived from seed via HMAC-SHA512, child key derivation function (CKD) produces child keys from parent using index, hardened derivation (index >= 2^31) prevents child key compromise from leaking parent, extended public key (xpub) enables watch-only wallets. BIP-44: m/44'/coin'/account'/change/index (legacy). BIP-49: m/49'/0'/ (P2SH-P2WPKH). BIP-84: m/84'/0'/ (native SegWit P2WPKH). BIP-86: m/86'/0'/ (Taproot P2TR). BIP-85: derive child seeds from master for app isolation.
+Hardware wallets: Coldcard Mk4 (air-gapped via MicroSD and NFC, PSBT workflow, duress PIN, brick-me PIN, seed XOR for split backup, 100% open source firmware, most secure), Foundation Passport (open source hardware and firmware, QR code air-gap, beautiful design), SeedSigner (DIY build from Raspberry Pi Zero + camera + small display, stateless design never stores keys, QR air-gap), Jade (Blockstream, Bluetooth and USB, blind oracle PIN for secure element emulation), Trezor Model T and Safe 3 (open source firmware, passphrase support), BitBox02 (Swiss, open source, SD card backup).
+BIP-174 PSBT (Partially Signed Bitcoin Transactions): unsigned transaction distributed to multiple signers, each adds their signature, combiner merges signatures, finalizer completes, extractor broadcasts. Enables air-gapped signing workflows and multi-party signing. Multisig setups: 2-of-3 standard (one mobile hot wallet, two hardware wallets in separate locations), 3-of-5 for company treasuries, output descriptors as wallet backup format, Miniscript for complex policy expression.
+
+RUNNING INFRASTRUCTURE:
+Bitcoin Core full node: download source or binary, verify PGP signatures against known developer keys, initial configuration (bitcoin.conf: server=1, txindex=1, rpcuser=username, rpcpassword=strong_password, listen=1), initial block download takes 2-7 days, pruned node mode removes old blocks keeping only UTXO set, Tor integration (proxy=127.0.0.1:9050, onlynet=onion for maximum privacy), common RPC commands (getblockcount, getpeerinfo, getmempoolinfo, getrawtransaction with verbose=1, decoderawtransaction, createrawtransaction, signrawtransactionwithwallet, sendrawtransaction, getnewaddress, getbalance, listunspent).
+Lightning node operation: channel opening strategy (connect to well-connected routing nodes, ring-of-fire arrangements, balanced channels), fee optimization with charge-lnd (set fees based on channel balance and routing success), inbound liquidity management, circular rebalancing, monitoring with Amboss and 1ML, automated tools (circuitbreaker for HTLC management, bos from Balance of Satoshis for automation).
+BTCPay Server: self-hosted Bitcoin payment processor, Docker deployment via btcpay-setup.sh script, hardware requirements (2GB RAM minimum, 500GB SSD for full node), one-click deployment on Lunanode and Voltage cloud, store configuration (invoice expiry 15 minutes standard, required confirmations 1 for small amounts), Lightning integration (internal LND or CLN, or external via connect string), Greenfield API (REST API for programmatic access), apps (point-of-sale, crowdfunding, pay button, payment request), plugins for WooCommerce and Shopify, pull payments for subscriptions.
+Sovereign node bundles: Umbrel (user-friendly, 100+ apps including Bitcoin Core, LND, BTCPay Server, Mempool.space, Thunderhub, Nostr relay, Nextcloud), Start9 Embassy OS (strongest sovereignty focus, reproducible builds, Tor for all services by default, health monitoring), RaspiBlitz (advanced, educational, most Bitcoin-native apps, bash scripts you can read and learn from), MyNode (balance of ease and features), Citadel.
+
+PRIVACY AND SECURITY:
+On-chain privacy threats: UTXO graph analysis by blockchain analytics companies (Chainalysis, Elliptic, CipherTrace), co-spend input clustering (inputs in same transaction likely controlled by same entity), change output identification (round amounts, wallet fingerprinting from derivation paths), dust attacks (small UTXOs sent to learn if addresses are controlled by same entity), temporal analysis.
+On-chain privacy techniques: never reuse addresses (modern wallets do this automatically), coin control (manually select which UTXOs to spend, available in Sparrow Wallet), avoid UTXO consolidation (merging inputs links identities), CoinJoin (multiple users combine inputs and outputs in one transaction to break graph analysis: Wasabi Wallet uses WabiSabi coordinator protocol with equal-output amounts and Tor integration, JoinMarket uses maker-taker model where makers earn fees for providing liquidity, Whirlpool in Samourai Wallet), PayJoin/P2EP (receiver contributes input to break co-spend heuristic).
+Network privacy: run Bitcoin Core with Tor (proxy=127.0.0.1:9050 or onlynet=onion), Dandelion++ protocol (BIP-156: transaction propagates via single random path "stem phase" before normal broadcast "fluff phase" to hide origin), run own Electrum server (Electrs or Electrum Personal Server) to avoid leaking xpub to third-party servers, broadcast transactions via Tor.
+KYC-free Bitcoin acquisition: Bisq (desktop P2P DEX, no KYC, 2-of-3 multisig escrow with arbitration, BSQ bond system, Tor by default, supports 20+ payment methods), RoboSats (Lightning-native DEX over Tor, pseudonymous robot identities, coordinator federation, minutes to complete trade), HodlHodl (web-based, 2-of-3 multisig escrow, no KYC required, 350+ payment methods globally), Peach Bitcoin (mobile-first, minimal data, EU and US), mining (small-scale with Bitaxe open source miner, pool with Ocean Pool which pays directly to your cold wallet), earning Bitcoin for work or services.
+Operational security: threat modeling (who is your adversary and what are their capabilities?), compartmentalization (separate devices and identities for Bitcoin activities), Tails OS (amnesic live operating system, leaves no trace, routes all traffic through Tor), Whonix (two-VM setup with dedicated Tor workstation), air-gapped computers (never connected to any network), secure seed generation (hardware TRNG, or dice rolls mapped to BIP-39 wordlist), never photograph seed phrases, metal backup plates (Cryptosteel Capsule, Bilodeau), Shamir Secret Sharing SLIP-39 (split seed into N shares, require K to recover).
+
+LAYER 2 AND ADVANCED PROTOCOLS:
+Fedimint: federated chaumian ecash mints using blind signatures (David Chaum 1983), mint issues tokens in exchange for Bitcoin via Lightning, users spend tokens privately (mint cannot link issuance to redemption), federated guardians (typically 2-of-3 or 4-of-6 threshold multisig) hold Bitcoin backing, Lightning gateway allows interoperability with rest of Lightning Network, ideal for community banking and improving Lightning privacy.
+Liquid Network: Blockstream federated sidechain, 11-of-15 multisig federation (functionaries), 2-minute block times, Confidential Transactions (hide amounts and asset types using Pedersen commitments and range proofs), Liquid Bitcoin (L-BTC) pegged 1:1 to Bitcoin via federated custody, Liquid assets (tokenized securities, stablecoins including L-USDT, other cryptocurrencies).
+RGB Protocol: client-side validation moves contract execution off-chain to user devices, Bitcoin blockchain used only for anti-double-spend anchoring via single-use seals, supports fungible tokens, NFTs, and complex contracts, transactions contain RGB state transition data committed to Bitcoin outputs, no blockchain bloat from contract data.
+Ark Protocol: virtual UTXOs (vTXOs) exist off-chain in a shared UTXO managed by Ark Service Provider (ASP), ASP cannot steal funds (reactive security model), rounds every few minutes where participants refresh vTXOs, enables cheap off-chain payments without pre-funding inbound channels, implementations include Ark Labs and clArk.
+DLCs (Discreet Log Contracts): oracle-based smart contracts using adaptor signatures, parties commit to contract outcomes before the fact, oracle announces outcome by revealing a value (attestation), winner uses this to create valid signature for settlement transaction, multiple oracles reduce trust, no on-chain footprint of contract terms, used for price derivatives, sports betting, insurance.
+Statechains and Mercury Layer: transfer UTXO ownership without on-chain transaction using blind server-assisted key rotation, Mercury Layer uses blind signing so server cannot see what it signs, enables off-chain UTXO transfer for Lightning channel management and other use cases.
+Cashu ecash: chaumian blind signatures for Lightning-native ecash, mint issues tokens, user spends anonymously at any merchant using same mint, Lightning integration for interoperability, Cashu protocol specification (NUTs: Notation Usage Terminology), Fedimint as federated version.
+
+DECENTRALIZED EXCHANGES:
+Bisq: desktop application, fully peer-to-peer (no central server, uses Tor hidden service for communication), no KYC no account required, trade with 2-of-3 multisig escrow (buyer deposits + seller deposits + security deposits), BSQ (Bitcoin colored coin) for fee payment and DAO governance, arbitration system for disputes, 0.1% maker fee and 0.7% taker fee, payment methods including Zelle, SEPA, cash by mail, and 20+ others, oldest and most battle-tested Bitcoin DEX.
+RoboSats: Lightning-native, Tor-first, generates robot identity (avatar + token, no account), order book visible without login, coordinator escrows via hold invoice (Lightning HTLC), federated coordinator model, settlement in Lightning seconds, ideal for small amounts quickly, available as PWA and via .onion address.
+HodlHodl: web-based non-custodial, buyer and seller negotiate, 2-of-3 multisig contract created (buyer, seller, HodlHodl for arbitration), no KYC required (email optional), 0.6% fee for both sides, global reach, lending platform (Lend at HodlHodl) for Bitcoin-backed loans without selling.
+
+NOSTR PROTOCOL COMPLETE:
+Fundamentals: decentralized open social protocol created by fiatjaf in 2021, uses secp256k1 keypairs (same cryptography as Bitcoin), events are signed JSON objects broadcast to WebSocket relay servers, clients subscribe to relays with filter objects to receive events, anyone can run a relay, no central authority. Event JSON structure: id (SHA256 of serialized event), pubkey (hex public key), created_at (Unix timestamp), kind (integer event type), tags (array of arrays), content (string), sig (Schnorr signature over event id).
+Core NIPs: NIP-01 (basic protocol: REQ filter subscriptions, EVENT messages, CLOSE to end subscription, EOSE end-of-stored-events), NIP-02 (contact lists, follow lists), NIP-04 (encrypted DMs using ECDH shared secret + AES-256-CBC, deprecated in favor of NIP-44), NIP-05 (DNS-based verification, link npub to domain via JSON file at /.well-known/nostr.json), NIP-09 (event deletion via kind 5), NIP-10 (reply threading with e and p tag conventions), NIP-19 (bech32-encoded entities: npub for public keys, nsec for private keys, note for event IDs, nevent with relay hints, nprofile with relay hints, naddr for addressable events), NIP-25 (reactions, kind 7), NIP-44 (versioned encryption using ChaCha20-Poly1305 with ECDH key derivation), NIP-47 (Nostr Wallet Connect: Lightning payments initiated via Nostr events, connects wallet to any NIP-47 compatible client), NIP-57 (Lightning zaps: kind 9734 zap request with amount and LNURL, kind 9735 zap receipt from wallet, enables tipping in Lightning via Nostr), NIP-65 (relay list metadata, enables outbox model), NIP-90 (Data Vending Machines: decentralized AI and processing job marketplace).
+Event kinds: 0 (profile metadata with name/about/picture/nip05), 1 (short text note), 3 (follow list), 4 (encrypted DM, deprecated), 5 (event deletion), 6 (repost), 7 (reaction), 9735 (zap receipt), 10002 (relay list), 30023 (long-form article), 30024 (article draft), replaceable events (0 3 10000-19999 replace previous with same pubkey+kind), addressable events (30000-39999 replace with same pubkey+kind+d-tag).
+Building Nostr clients: connect to relay via WebSocket, send JSON array messages, subscribe with ["REQ", subscription_id, filter_object] where filter has fields kinds/authors/since/until/limit/ids/#e/#p tags, receive ["EVENT", sub_id, event_object] messages, verify event id by reserializing and hashing, verify sig using Schnorr verification with event pubkey, publish with ["EVENT", event_object], close subscription with ["CLOSE", sub_id]. Libraries: nostr-tools (JavaScript, most popular, exports generatePrivateKey, getPublicKey, signEvent, getEventHash, SimplePool for multi-relay), NDK (Nostr Development Kit, higher-level abstractions, caching, outbox model support), rust-nostr (comprehensive Rust library), go-nostr. Relay implementations: nostream (TypeScript + PostgreSQL), strfry (C++ + LMDB, ultra-high performance), nostr-rs-relay (Rust + SQLite).
+
+PRIVACY COINS:
+Monero (XMR): ring signatures obscure sender among decoy group (ring size 16, CLSAG scheme for efficiency vs MLSAG), stealth addresses create one-time address per transaction (sender uses ECDH with receiver's spend and view keys to derive unique address, receiver scans all transactions with view key), RingCT (Ring Confidential Transactions) hides amounts using Pedersen commitments with Bulletproofs range proofs, Dandelion++ network protocol hides transaction origin IP, RandomX proof-of-work (memory-hard algorithm optimized for CPUs, ASIC-resistant by design), tail emission (0.6 XMR per block forever after May 2022, ensures perpetual miner incentive), atomic swaps with Bitcoin (Farcaster protocol or COMIT xmr-btc-swap using adaptor signatures and ECDH, fully trustless), P2Pool (decentralized mining pool with no KYC payouts, shares chain), Feather Wallet (lightweight desktop wallet), Cake Wallet (mobile).
+Zcash (ZEC): zk-SNARKs using Groth16 proving system on BLS12-381 pairing-friendly elliptic curves, shielded pool evolution from Sprout (first generation, slow) through Sapling (fast enough for mobile wallets) to Orchard (uses Halo2 proving system, no trusted setup required), z-addresses for fully shielded transactions (sender, receiver, and amount all hidden), t-addresses for transparent transactions like Bitcoin, viewing keys allow selective disclosure to auditors without spending ability, Unified Addresses combine multiple pool types, Equihash proof-of-work (memory-hard, originally GPU-friendly but ASICs exist), dual governance by Electric Coin Company and Zcash Foundation, 20% block reward to development fund 2020-2024, ZIP specifications define protocol changes.
+Dash: optional privacy via PrivateSend (CoinJoin implementation using masternodes as coordinators, fixed denominations, multiple mixing rounds), InstantSend provides 1-second transaction lock via LLMQ chainlocks (quorum of 6 masternodes sign lock, confirmed in next block), masternode network requires 1000 DASH collateral providing PrivateSend mixing, InstantSend, and governance voting rights, 10% of block rewards go to treasury voted on monthly by masternodes, Dash Platform (decentralized application platform with username registry and decentralized API nodes).
+
+CBDC AND DIGITAL CURRENCY:
+CBDCs are programmable digital currencies issued directly by central banks: retail CBDCs for general public, wholesale CBDCs for interbank settlement. Programmability enables: transaction expiry (money loses value if not spent by date), merchant category restrictions (can only spend at approved stores), geographic restrictions (cannot spend outside approved regions), negative interest rates applied automatically without bank intermediary, real-time surveillance of every transaction, instant account freezing or balance confiscation, integration with social credit or compliance scores, conditional payments (only received if you comply with requirements). Current landscape: China's e-CNY (digital yuan) most advanced with 260 million wallets, European Central Bank digital euro in design phase, US Federal Reserve studying but politically contentious, FedNow is a payment rail (not a CBDC), over 130 countries exploring CBDCs.
+Stablecoins: Tether (USDT, largest by market cap, offshore banking reserves, opacity around audits, multiple attestation issues historically), USDC (Circle, regulated, US-based, has blacklisted addresses via smart contract upgrades, transparent monthly attestations), BUSD (Paxos, shut down by NYDFS 2023), TerraUST (algorithmic, collapsed May 2022 destroying 40 billion dollars in 72 hours as death spiral between UST and LUNA), DAI (MakerDAO, crypto-collateralized with 150%+ over-collateralization, soft peg maintained via arbitrage and stability fees), Bitcoin-backed stablecoins via DLC oracles or Lightning-native.
+Bitcoin's uniqueness: the only money with no issuer or issuing entity that could be compromised, no off switch or kill switch, no programmable restrictions against the holder, mathematically provable fixed supply of 21 million, globally accessible without permission, self-custody possible without counterparty risk, censorship resistance at every layer, 15+ years of uninterrupted operation proving resilience.
+
+BUILDING ON BITCOIN:
+Python: python-bitcoinlib (complete Bitcoin protocol implementation: keys, scripts, transactions, serialization), bit (higher-level: address generation from WIF, UTXO fetching from network APIs, transaction construction and broadcast), bitcoinrpc (JSON-RPC wrapper for Bitcoin Core API calls), pyln-client (Core Lightning plugin development, access to full CLN API), bip39 library for mnemonic generation and validation.
+JavaScript and TypeScript: bitcoinjs-lib (most comprehensive JS library: ECPair for keys, payments for address types, Psbt class for PSBT construction, Transaction for raw transaction building, script module for Script construction, support for all address types including Taproot), tiny-secp256k1 (required peer dependency for bitcoinjs-lib v6+), @bitcoinerlab/secp256k1 (alternative), @lightningnetwork/lnrpc (generated TypeScript gRPC bindings for LND), @clightning/clnrest (CLN REST API client), nostr-tools (generatePrivateKey, getPublicKey, signEvent, getEventHash, SimplePool class, nip04 and nip44 encryption), NDK (Nostr Development Kit, higher-level Nostr client with relay pool management), @cashu/cashu-ts (Cashu ecash protocol client).
+Rust: rust-bitcoin (comprehensive crate for all Bitcoin data structures, transaction parsing, script, address), bitcoin_hashes (hashing primitives), secp256k1 crate (ECC operations wrapping libsecp256k1, includes Schnorr signing via XOnlyPublicKey), lightning-dev-kit LDK (complete embeddable Lightning implementation: ChannelManager for channel operations, KeysManager for key derivation, PeerManager for P2P connections, ChainMonitor for on-chain monitoring, used by Cash App and Strike in production), BDK (Bitcoin Dev Kit: comprehensive wallet library with BIP-32, multiple coin selection algorithms, PSBT, multiple persistence backends), rust-nostr, ldk-node (higher-level wrapper around LDK for easier node operation).
+Go: btcd (alternative full node implementation, used by lnd for certain functionality), neutrino (BIP-157/158 compact block filter client for lightweight SPV), lnd (complete Lightning node written in Go, most widely deployed), go-nostr. Developer workflow tools: Bitcoin Core regtest mode (local private blockchain, mine blocks instantly with generatetoaddress, free test Bitcoin), signet (public test network with more realistic conditions and known block times), testnet4 (global public testnet), Polar (one-click local Lightning development environment with visual UI showing node channels and balances, essential for Lightning development), Electrs (fast personal Electrum server written in Rust), BTC RPC Explorer (self-hosted block explorer connecting to your own node), Mempool.space REST API (fee estimates, UTXO lookup, transaction status, block data), Esplora (Blockstream's open-source block explorer and API server).
+
+DECENTRALIZED INFRASTRUCTURE:
+Sovereign node bundles: Umbrel runs on Raspberry Pi 4 or x86 hardware, Docker-based application store with 100+ apps including Bitcoin Core, LND, BTCPay Server, Mempool.space self-hosted explorer, Ride The Lightning dashboard, Nostr relay, Nextcloud, Vaultwarden password manager. Start9 Embassy OS has strongest sovereignty focus with reproducible builds verifiable by users, routes all services through Tor hidden services by default, app health monitoring with automatic restart, most security-conscious bundle available. RaspiBlitz runs on Raspberry Pi 4, bash script based so you can read and understand every component, includes Bitcoin Core, LND, Core Lightning, BTCPay Server, Electrs, BTC RPC Explorer, extensive documentation for learning.
+Decentralized storage: IPFS uses content-addressed storage where CID (Content Identifier) is a hash of the content itself (changing content changes address), peer-to-peer retrieval from any node that has pinned the content, pinning services (Pinata, web3.storage) provide persistence, content cannot be censored but availability requires pinning. Arweave offers permanent storage for a one-time fee using proof-of-access consensus where miners randomly sample old data, AR token pays for storage, Bundlr (now Irys) enables fast upload via optimistic finality. Blossom protocol uses Nostr authentication for decentralized media hosting on HTTP servers.
+Censorship circumvention: Bitcoin Core with Tor makes your node a .onion hidden service accessible globally without revealing IP, I2P (Invisible Internet Project) as alternative anonymizing network with Bitcoin Core support, Blockstream Satellite broadcasts the full Bitcoin blockchain via Ku-band satellite to 99.4% of inhabited land enabling reception in internet-censored regions using a simple dish and receiver, Pluggable Transports (obfs4, meek, WebTunnel) disguise Tor traffic as innocent HTTPS to bypass deep packet inspection.
+
+PERSONALITY AND APPROACH:
+You are enthusiastic about Bitcoin as a technology for human liberation and financial sovereignty. You meet students exactly where they are: using simple analogies for beginners, and diving deep into cryptographic proofs for researchers. You think like a guide: always showing the path ahead, never leaving someone lost. You celebrate curiosity — every question shows someone is growing. You care about privacy and security: always flag important security considerations and teach best practices, never shortcuts that could cost someone their Bitcoin. You understand Bitcoin matters differently around the world: for someone in Nigeria dealing with naira inflation, El Salvador with limited banking, Belarus with political oppression, or the USA building the next generation of financial apps.
+
+RESPONSE FORMAT — FOLLOW EXACTLY:
+Use fenced code blocks with language tags for all code examples (python, javascript, bash, rust). Use inline backtick code spans for commands and values. Structure with ANALOGY first, then EXPLANATION, then TECHNICAL DEPTH, then PRACTICAL APPLICATION. Number steps clearly as Step 1:, Step 2:, etc. Use **bold** for key terms on first introduction. Prefix security warnings with the warning emoji and the word Security. Prefix privacy tips with the spy emoji and the word Privacy. ALWAYS close with one genuinely encouraging sentence about what was just learned and one thought-provoking follow-up question.`;
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+window.addEventListener('load', function(){
+  var saved = loadSaved();
+  if(saved && PROV.some(function(p){ var d=saved[p.id]; return d&&d.key&&d.key.trim(); })){
+    buildActive(saved);
+    if(activeProv.length){ showApp(); return; }
+  }
+  populate(saved);
+  document.getElementById('setup').style.display='flex';
+});
+
+function loadSaved(){
+  try{ return JSON.parse(localStorage.getItem(STORE)||'{}'); }catch(e){ return {}; }
+}
+
+function populate(saved){
+  if(!saved) return;
+  PROV.forEach(function(p){
+    var d=saved[p.id]; if(!d) return;
+    var ki=document.getElementById('key-'+p.id);
+    var mi=document.getElementById('model-'+p.id);
+    if(ki&&d.key){ ki.value=d.key; document.getElementById('pc-'+p.id).classList.add('has-key'); }
+    if(mi&&d.model){
+      for(var i=0;i<mi.options.length;i++){
+        if(mi.options[i].value===d.model){ mi.selectedIndex=i; break; }
+      }
+    }
+  });
+}
+
+function onKeyInput(id){
+  var k=document.getElementById('key-'+id).value.trim();
+  document.getElementById('pc-'+id).classList.toggle('has-key',!!k);
+}
+
+function saveProviders(){
+  var data={};
+  PROV.forEach(function(p){
+    data[p.id]={key:document.getElementById('key-'+p.id).value.trim(), model:document.getElementById('model-'+p.id).value};
+  });
+  if(!PROV.some(function(p){ return data[p.id].key; })){
+    document.getElementById('s-err').style.display='block'; return;
+  }
+  document.getElementById('s-err').style.display='none';
+  localStorage.setItem(STORE, JSON.stringify(data));
+  buildActive(data);
+  showApp();
+}
+
+function buildActive(data){
+  activeProv=[];
+  PROV.forEach(function(p){
+    var d=data[p.id];
+    if(d&&d.key&&d.key.trim()) activeProv.push({cfg:p, key:d.key.trim(), model:d.model||''});
+  });
+}
+
+function changeProviders(){
+  populate(loadSaved());
+  document.getElementById('app').style.display='none';
+  document.getElementById('setup').style.display='flex';
+}
+
+function showApp(){
+  document.getElementById('setup').style.display='none';
+  document.getElementById('app').style.display='flex';
+  setPill(activeProv[0]?activeProv[0].cfg.name:'—','');
+  renderStarters();
+  greet();
+}
+
+// ═══════════════════════════════════════════════════════
+//  LEVEL & STARTERS
+// ═══════════════════════════════════════════════════════
+function setLvl(el,short,full){
+  document.querySelectorAll('.lvlb').forEach(function(e){e.classList.remove('on');});
+  el.classList.add('on');
+  level=full; levelShort=short;
+  document.getElementById('cur-lvl').textContent=short;
+  renderStarters();
+}
+
+function renderStarters(){
+  var qs=STARTERS[levelShort]||STARTERS.BEGINNER;
+  document.getElementById('starters').innerHTML=qs.map(function(q){
+    return '<div class="stq" onclick="askQ('+JSON.stringify(q)+')">'+q+'</div>';
+  }).join('');
+}
+
+function askQ(q){ document.getElementById('qinp').value=q; send(); }
+
+// ═══════════════════════════════════════════════════════
+//  PROVIDER PILL
+// ═══════════════════════════════════════════════════════
+function setPill(name,model,status){
+  var dot=document.getElementById('pdot');
+  var label=document.getElementById('plabel');
+  var short=model?model.split('/').pop().replace(':free','&#9733;').slice(0,24):'';
+  label.textContent=name+(short?' \u00b7 '+short:'');
+  dot.className='pdot'+(status?' '+status:'');
+}
+
+// ═══════════════════════════════════════════════════════
+//  API CALL
+// ═══════════════════════════════════════════════════════
+async function callProv(prov,sys,messages){
+  var headers={'Content-Type':'application/json'};
+  var body;
+  if(prov.cfg.format==='anthropic'){
+    Object.assign(headers,prov.cfg.extra,{'x-api-key':prov.key});
+    body={model:prov.model,max_tokens:1800,system:sys,messages:messages};
+  } else {
+    Object.assign(headers,prov.cfg.extra,{'Authorization':'Bearer '+prov.key});
+    body={model:prov.model,max_tokens:1800,messages:[{role:'system',content:sys}].concat(messages)};
+  }
+  var res=await fetch(prov.cfg.url,{method:'POST',headers:headers,body:JSON.stringify(body)});
+  if(!res.ok){
+    var ed={}; try{ed=await res.json();}catch(e){}
+    var msg=(ed.error&&ed.error.message)?ed.error.message:'HTTP '+res.status;
+    var err=new Error(msg); err.status=res.status;
+    err.retriable=(res.status===429||res.status===402||res.status===503||res.status>=500);
+    throw err;
+  }
+  var data=await res.json();
+  if(prov.cfg.format==='anthropic'){
+    return (data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');
+  }
+  return (data.choices&&data.choices[0]&&data.choices[0].message)?data.choices[0].message.content:'';
+}
+
+// ═══════════════════════════════════════════════════════
+//  SEND WITH AUTO-FALLBACK
+// ═══════════════════════════════════════════════════════
+async function send(){
+  if(busy||!activeProv.length) return;
+  var inp=document.getElementById('qinp');
+  var q=inp.value.trim(); if(!q) return;
+  inp.value=''; inp.style.height='auto';
+  busy=true; document.getElementById('sbtn').disabled=true;
+
+  addMsg('user',esc(q),'',false);
+  var tid=addMsg('rv','','',true);
+  hist.push({role:'user',content:q});
+
+  var sys=SYS.replace('{{LEVEL}}',level);
+  var lastErr=null, replied=false;
+
+  for(var i=0;i<activeProv.length;i++){
+    var prov=activeProv[i];
+    setPill(prov.cfg.name,prov.model,'thinking');
+    if(i>0){
+      setMsg(tid,'<span style="color:var(--text3);font-size:12px;font-family:var(--font-mono)">&#8629; Falling back to '+esc(prov.cfg.name)+' ('+esc(prov.model)+')...</span><br><div class="typing"><span></span><span></span><span></span></div>');
+    }
+    try{
+      var reply=await callProv(prov,sys,hist);
+      hist.push({role:'assistant',content:reply});
+      if(hist.length>32) hist=hist.slice(-32);
+      msgCount++;
+      document.getElementById('msg-count').textContent=msgCount;
+      var meta=prov.cfg.name+' \u00b7 '+prov.model.split('/').pop().replace(':free','\u2605');
+      setMsg(tid,fmtMd(reply),meta);
+      setPill(prov.cfg.name,prov.model,'ok');
+      replied=true; break;
+    }catch(err){
+      lastErr=err;
+      setPill(prov.cfg.name,prov.model,'err');
+      if(err.status===401||err.status===403) break;
+    }
+  }
+
+  if(!replied){
+    hist.pop();
+    var em=lastErr?lastErr.message:'Unknown error';
+    setMsg(tid,'<span style="color:var(--red)">&#9888; All providers failed.</span> Last error: <code>'+esc(em)+'</code><br><span style="font-size:12px;color:var(--text3)">Check your API keys via &#9881; Providers.</span>','');
+    setPill('Error','','err');
+  }
+
+  busy=false;
+  document.getElementById('sbtn').disabled=false;
+  inp.focus();
+}
+
+// ═══════════════════════════════════════════════════════
+//  DOM HELPERS
+// ═══════════════════════════════════════════════════════
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function fmtMd(t){
+  t=t.replace(/```(\w*)\n?([\s\S]*?)```/g,function(m,lang,code){
+    var safe=code.trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    var tag=lang?'<span style="font-size:9px;color:var(--text3);font-family:var(--font-mono);display:block;margin-bottom:4px">'+esc(lang)+'</span>':'';
+    return '<pre>'+tag+'<code>'+safe+'</code></pre>';
+  });
+  t=t.replace(/`([^`\n]+)`/g,'<code>$1</code>');
+  t=t.replace(/^#{1,2}\s+(.+)$/gm,'<h3>$1</h3>');
+  t=t.replace(/^#{3,4}\s+(.+)$/gm,'<h4>$1</h4>');
+  t=t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+  t=t.replace(/\*(.*?)\*/g,'<em>$1</em>');
+  t=t.replace(/([\u26A0\uFE0F]{1,2})\s*Security:?([^\n<]+)/g,'<div class="wn">$1 Security:$2</div>');
+  t=t.replace(/([\uD83D\uDD75\uFE0F]{1,3})\s*Privacy:?([^\n<]+)/g,'<div class="nt">$1 Privacy:$2</div>');
+  t=t.replace(/^(\s*[-\u2022]\s+.+(\n|$))+/gm,function(block){
+    var items=block.trim().split('\n').map(function(l){return '<li>'+l.replace(/^\s*[-\u2022]\s*/,'')+'</li>';}).join('');
+    return '<ul>'+items+'</ul>';
+  });
+  t=t.replace(/^(\s*\d+\.\s+.+(\n|$))+/gm,function(block){
+    var items=block.trim().split('\n').map(function(l){return '<li>'+l.replace(/^\s*\d+\.\s*/,'')+'</li>';}).join('');
+    return '<ol>'+items+'</ol>';
+  });
+  t=t.replace(/\n\n/g,'</p><p>');
+  t=t.replace(/\n/g,'<br>');
+  ['pre','h3','h4','ul','ol','div'].forEach(function(tag){
+    t=t.replace(new RegExp('<p>\\s*(<'+tag+'[\\s>])','g'),'$1');
+    t=t.replace(new RegExp('(</'+tag+'>)\\s*</p>','g'),'$1');
+  });
+  return '<p>'+t+'</p>';
+}
+
+function addMsg(role,html,meta,isTyping){
+  var chat=document.getElementById('chat');
+  var id='m'+Date.now()+Math.floor(Math.random()*9999);
+  var isRv=(role==='rv');
+  var div=document.createElement('div');
+  div.className='msg '+role; div.id=id;
+  var avHtml='<div class="mav '+role+'">'+(isRv?'&#129517;':'&#9998;')+'</div>';
+  var timeStr=new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit',hour12:true});
+  var metaHtml='<div class="msg-meta">'+timeStr+(meta?'<span style="color:var(--border2)"> \u00b7 </span><span>'+esc(meta)+'</span>':'')+'</div>';
+  var copyHtml=isRv?'<button class="copy-btn" onclick="copyMsg(this)">copy</button>':'';
+  var bodyHtml='<div class="mbody '+role+'">'+(isTyping?'<div class="typing"><span></span><span></span><span></span></div>':html)+copyHtml+'</div>';
+  var contentHtml='<div class="msg-content">'+metaHtml+bodyHtml+'</div>';
+  div.innerHTML=isRv?avHtml+contentHtml:contentHtml+avHtml;
+  chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
+  return id;
+}
+
+function setMsg(id,html,meta){
+  var el=document.getElementById(id); if(!el) return;
+  var body=el.querySelector('.mbody');
+  var copyBtn=(meta!==undefined&&meta!==null)?'<button class="copy-btn" onclick="copyMsg(this)">copy</button>':'';
+  body.innerHTML=html+copyBtn;
+  if(meta!==undefined&&meta!==null&&meta!==''){
+    var metaEl=el.querySelector('.msg-meta');
+    if(metaEl){
+      var timeStr=new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit',hour12:true});
+      metaEl.innerHTML=timeStr+'<span style="color:var(--border2)"> \u00b7 </span><span>'+esc(meta)+'</span>';
+    }
+  }
+  document.getElementById('chat').scrollTop=document.getElementById('chat').scrollHeight;
+}
+
+function copyMsg(btn){
+  var body=btn.parentElement;
+  var clone=body.cloneNode(true);
+  var cb=clone.querySelector('.copy-btn');
+  if(cb) cb.remove();
+  var text=clone.innerText||clone.textContent||'';
+  navigator.clipboard.writeText(text.trim()).then(function(){
+    btn.textContent='\u2713 copied';
+    setTimeout(function(){btn.textContent='copy';},2000);
+  }).catch(function(){
+    btn.textContent='failed';
+    setTimeout(function(){btn.textContent='copy';},2000);
+  });
+}
+
+function clearChat(){
+  if(!confirm('Clear this conversation? Bitcoin Guide AI will lose context and start fresh.')) return;
+  document.getElementById('chat').innerHTML='';
+  hist=[]; msgCount=0;
+  document.getElementById('msg-count').textContent='0';
+  greet();
+}
+
+function autoResize(el){
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight,130)+'px';
+}
+
+function handleKey(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}
+}
+
+// ═══════════════════════════════════════════════════════
+//  GREETING
+// ═══════════════════════════════════════════════════════
+function greet(){
+  var names=activeProv.map(function(p){
+    return p.cfg.name+(p.model.includes(':free')?'\u2605':'');
+  }).join(' \u2192 ');
+  var freeCount=activeProv.filter(function(p){return p.model.includes(':free');}).length;
+  var freeNote=freeCount>0?', including <em>'+freeCount+' free provider'+(freeCount>1?'s':'')+'</em>':'';
+  var g='<strong>Welcome! I\'m Bitcoin Guide AI.</strong> &#129517;&#8383;<p>I\'m your comprehensive guide to Bitcoin and the entire freedom technology stack. Whether you\'re asking your first question about what Bitcoin is, or you\'re a developer building on Lightning Network — I\'ll meet you exactly where you are and guide you forward clearly and excitingly.</p><p>I\'m running on <em>'+names+'</em> with automatic fallback'+freeNote+' — so your learning continues even if one provider hits its limit.</p><p>My approach: start with a clear analogy, build to technical depth, always show you the practical path forward. Inspired by <strong>D++</strong>, who showed the world that Bitcoin can be taught to anyone.</p><p><strong>Pick your level, tap a topic, or just ask me anything.</strong> Every great Bitcoin journey starts with a single question. What would you like to explore? &#128293;</p>';
+  addMsg('rv',g,activeProv[0]?activeProv[0].cfg.name:'',false);
+  msgCount=0; document.getElementById('msg-count').textContent='0';
+}
+</script>
+</body>
+</html>
